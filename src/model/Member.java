@@ -25,6 +25,6 @@ public class Member implements ItemObserver {
 
     @Override
     public void onItemAvailable(LibraryItem item) {
-        System.out.println("   [Notification -> " + name + "] "" + item.getTitle() + "" is now available!");
+        System.out.println("   [Notification -> " + name + "] \"" + item.getTitle() + "\" is now available!");
     }
 }
