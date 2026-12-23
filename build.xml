@@ -1,5 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project name="LibrarySystemDP" default="default" basedir=".">
-    <description>Builds, tests, and runs the project LibrarySystemDP.</description>
-    <import file="nbproject/build-impl.xml"/>
+<project name="LibrarySystemDP" default="run" basedir=".">
+    <property name="src.dir" location="src"/>
+    <property name="build.dir" location="build"/>
+    <property name="classes.dir" location="build/classes"/>
+    <property name="dist.dir" location="dist"/>
+    <target name="compile">
+        <mkdir dir="${classes.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${classes.dir}" encoding="UTF-8" source="1.8" target="1.8" includeantruntime="false"/>
+    </target>
+    <target name="run" depends="compile">
+        <java classname="Main" classpath="${classes.dir}" fork="true"/>
+    </target>
+    <target name="console" depends="compile">
+        <java classname="Main" classpath="${classes.dir}" fork="true">
+            <arg value="console"/>
+        </java>
+    </target>
+    <target name="jar" depends="compile">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.dir}/LibrarySystemDP.jar" basedir="${classes.dir}">
+            <manifest><attribute name="Main-Class" value="Main"/></manifest>
+        </jar>
+    </target>
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
 </project>
