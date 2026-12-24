@@ -1,44 +1,63 @@
-# Library System Design Patterns
+# Library Management System
 
-A Java library management demo with a Swing interface and a console demonstration.
+A Java Swing application for managing a small library. Members can borrow and return books, magazines and DVDs, choose loan add-ons, and get notified when a waited-for item is returned.
 
-## Design patterns
+## Features
 
-| Pattern | Implementation |
-| --- | --- |
-| Singleton | `LibraryManager` maintains the shared library state. |
-| Factory | `ItemFactory` creates books, magazines, and DVDs. |
-| Decorator | Loan decorators add extended periods, delivery, and insurance. |
-| Observer | Waiting members are notified when an item becomes available. |
-| Proxy | `LibraryServiceProxy` checks membership and loan limits and logs requests. |
+- View all library items and their status
+- Borrow and return items
+- Optional add-ons: extended period, home delivery, insurance
+- Waiting list with notifications
+- Membership check and a limit of 3 loans per member
+- Add new items
+- GUI and console demo
 
-## Requirements
+## Design Patterns
 
-A Java Development Kit (JDK), version 8 or later, with `java` and `javac` on your PATH.
+| Pattern | Where | Why |
+|---|---|---|
+| Simple Factory | `ItemFactory` | Creates `Book`, `Magazine` or `DVD` in one place |
+| Singleton | `LibraryManager` | One shared store for items, members and loans |
+| Observer | `LibraryItem`, `ItemObserver`, `Member` | Notifies waiting members when an item is returned |
+| Decorator | `Loan`, `BasicLoan`, `LoanDecorator` and its subclasses | Combines loan add-ons at runtime |
+| Protection Proxy | `LibraryServiceProxy` | Checks membership and loan limit, and logs requests |
 
-## Run
+## SOLID Principles
 
-On Windows, run `run.bat`. On macOS or Linux, run `sh run.sh`.
+- **Single Responsibility:** `ItemFactory` creates items, `LibraryManager` stores data, and `LibraryServiceProxy` handles access control and logging.
+- **Open/Closed:** A new add-on gets its own decorator class without changing the existing decorators. This is partial: `LoanOption` and `RealLibraryService` still need an update.
+- **Liskov Substitution:** `Book`, `Magazine` and `DVD` can be used wherever a `LibraryItem` is expected.
+- **Interface Segregation:** `ItemObserver` and `LibraryService` are small and focused.
+- **Dependency Inversion:** `LibraryItem` depends on the `ItemObserver` interface, not on `Member`.
 
-To compile and run the console demo manually on Windows PowerShell:
+## Project Structure
 
-```powershell
-New-Item -ItemType Directory -Force out
-javac -d out (Get-ChildItem src -Recurse -Filter *.java | ForEach-Object FullName)
-java -cp out Main console
+```
+src/
+├── Main.java
+├── decorator/
+├── factory/
+├── gui/
+├── model/
+├── observer/
+├── proxy/
+└── singleton/
 ```
 
-For the graphical interface, run `java -cp out Main` after compiling.
+## How to Run
 
-The application starts with sample items and members. Use the interface to borrow and return items, select loan options, add catalog items, and toggle membership status. Changes are kept in memory for the current session.
+Install a JDK (Java 8 or later) and make sure `java` and `javac` are on your PATH.
 
-## Project structure
+From the project folder:
 
-- `src/factory` — catalog items and their factory
-- `src/singleton` — shared library manager
-- `src/decorator` — loan options
-- `src/observer` — availability notifications
-- `src/proxy` — library service and access checks
-- `src/model` — member model
-- `src/gui` — Swing interface
-- `src/Main.java` — application entry point
+- **Windows:** run `run.bat`.
+- **macOS or Linux:** run `sh run.sh`.
+
+Both scripts compile the source and open the Swing interface. To run the console demo after compiling, use `java -cp out Main console`.
+
+You can also compile with Apache Ant using `ant compile`, launch the GUI with `ant run`, or launch the console demo with `ant console`. Ant is optional.
+## Possible Improvements
+
+- Save data to a file or database
+- Reserve returned items for waiting members
+- Stop members from joining the waiting list for an item they already hold
